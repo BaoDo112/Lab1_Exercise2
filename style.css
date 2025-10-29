@@ -1,0 +1,514 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: white;
+}
+
+/* Mode Toggle Buttons */
+.mode-toggle {
+    position: fixed;
+    top: 20px;
+    display: flex;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.mode-btn {
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.mode-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+}
+
+.mode-btn.active {
+    background: rgba(255, 255, 255, 0.9);
+    color: #0f0c29;
+    border-color: white;
+}
+
+.container {
+    text-align: center;
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.container.active-mode {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 3.5rem;
+    margin-bottom: 50px;
+    margin-top: 80px;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+    letter-spacing: 3px;
+}
+
+/* ===== DRUM KIT STYLES ===== */
+.drum-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.drum {
+    width: 160px;
+    height: 180px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.drum:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.drum.pressed {
+    transform: translateY(0) scale(0.95);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Drum Visual Representations */
+.drum-visual {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    position: relative;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s ease;
+}
+
+.drum:hover .drum-visual {
+    transform: scale(1.1);
+}
+
+.drum.pressed .drum-visual {
+    transform: scale(0.9);
+}
+
+/* Tom drums - gradient reds/oranges */
+.tom {
+    background: radial-gradient(circle at 30% 30%, #ff6b6b, #c92a2a);
+    border: 5px solid #a61e1e;
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.4),
+                0 5px 20px rgba(255, 107, 107, 0.5);
+}
+
+.tom::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Snare drum - silver/white */
+.snare {
+    background: radial-gradient(circle at 30% 30%, #f1f3f5, #adb5bd);
+    border: 5px solid #868e96;
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.3),
+                0 5px 20px rgba(173, 181, 189, 0.5);
+}
+
+.snare::before, .snare::after {
+    content: '';
+    position: absolute;
+    background: #495057;
+}
+
+.snare::before {
+    width: 2px;
+    height: 80%;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.snare::after {
+    width: 80%;
+    height: 2px;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+}
+
+/* Kick drum - large dark */
+.kick {
+    background: radial-gradient(circle at 30% 30%, #2c3e50, #1a1a1a);
+    border: 6px solid #16213e;
+    box-shadow: inset 0 -15px 30px rgba(0, 0, 0, 0.6),
+                0 5px 20px rgba(44, 62, 80, 0.5);
+}
+
+.kick::before {
+    content: '';
+    position: absolute;
+    width: 40%;
+    height: 40%;
+    top: 30%;
+    left: 30%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #495057, #212529);
+    border: 3px solid #343a40;
+}
+
+/* Hi-hat - gold/yellow */
+.hihat {
+    background: linear-gradient(135deg, #ffd93d 0%, #f39c12 100%);
+    border: 5px solid #d68910;
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.3),
+                0 5px 20px rgba(255, 217, 61, 0.5);
+    border-radius: 50% 50% 40% 40%;
+}
+
+.hihat::before {
+    content: '';
+    position: absolute;
+    width: 70%;
+    height: 3px;
+    top: 50%;
+    left: 15%;
+    background: rgba(0, 0, 0, 0.3);
+    transform: translateY(-50%);
+}
+
+/* Crash cymbal - bright gold */
+.crash {
+    background: linear-gradient(135deg, #ffe66d 0%, #ffb800 100%);
+    border: 5px solid #e69500;
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.3),
+                0 5px 20px rgba(255, 230, 109, 0.6);
+    border-radius: 50% 50% 45% 45%;
+}
+
+.crash::before {
+    content: '';
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    top: 10%;
+    left: 10%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.3));
+}
+
+.key-label {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 8px 16px;
+    border-radius: 10px;
+    margin-top: 5px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.drum-name {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+/* ===== PIANO STYLES ===== */
+.piano-keyboard-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+    perspective: 1000px;
+}
+
+.piano-visual {
+    background: linear-gradient(to bottom, #2c2c2c 0%, #1a1a1a 60%, #0d0d0d 100%);
+    padding: 40px 30px 80px;
+    border-radius: 20px 20px 10px 10px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.8),
+        0 5px 15px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.piano-visual::before {
+    content: 'SOUNDWAVE PIANO';
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.octave-group {
+    display: flex;
+    gap: 5px;
+}
+
+.octave {
+    position: relative;
+    display: flex;
+}
+
+.piano-key {
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.1s ease;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+}
+
+/* White keys - realistic piano look */
+.piano-key.white {
+    width: 70px;
+    height: 320px;
+    background: linear-gradient(to bottom, 
+        #ffffff 0%, 
+        #f8f9fa 60%, 
+        #e9ecef 95%, 
+        #dee2e6 100%);
+    border: 2px solid #2c2c2c;
+    border-bottom: 4px solid #1a1a1a;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 
+        0 8px 12px rgba(0, 0, 0, 0.4),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.1),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9);
+}
+
+.piano-key.white:hover {
+    background: linear-gradient(to bottom, 
+        #f8f9fa 0%, 
+        #f1f3f5 60%, 
+        #e9ecef 95%, 
+        #dee2e6 100%);
+    box-shadow: 
+        0 10px 15px rgba(0, 0, 0, 0.5),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.1),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9),
+        0 0 20px rgba(102, 126, 234, 0.3);
+}
+
+.piano-key.white:active,
+.piano-key.white.pressed {
+    background: linear-gradient(to bottom, 
+        #e9ecef 0%, 
+        #dee2e6 60%, 
+        #ced4da 95%, 
+        #adb5bd 100%);
+    transform: translateY(4px);
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        inset 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Black keys - realistic piano look */
+.piano-key.black {
+    position: absolute;
+    width: 45px;
+    height: 200px;
+    background: linear-gradient(to bottom, 
+        #2c2c2c 0%, 
+        #1a1a1a 60%, 
+        #0d0d0d 95%, 
+        #000000 100%);
+    border: 2px solid #000;
+    border-bottom: 4px solid #000;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 
+        0 8px 15px rgba(0, 0, 0, 0.8),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.5),
+        inset 0 2px 2px rgba(255, 255, 255, 0.1);
+    z-index: 10;
+    top: 0;
+}
+
+.piano-key.black:hover {
+    background: linear-gradient(to bottom, 
+        #3a3a3a 0%, 
+        #2c2c2c 60%, 
+        #1a1a1a 95%, 
+        #0d0d0d 100%);
+    box-shadow: 
+        0 10px 18px rgba(0, 0, 0, 0.9),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.5),
+        inset 0 2px 2px rgba(255, 255, 255, 0.15),
+        0 0 20px rgba(102, 126, 234, 0.4);
+}
+
+.piano-key.black:active,
+.piano-key.black.pressed {
+    background: linear-gradient(to bottom, 
+        #1a1a1a 0%, 
+        #0d0d0d 60%, 
+        #000000 95%, 
+        #000000 100%);
+    transform: translateY(4px);
+    box-shadow: 
+        0 4px 10px rgba(0, 0, 0, 0.7),
+        inset 0 3px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* Key labels */
+.key-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #495057;
+    background: rgba(102, 126, 234, 0.15);
+    padding: 5px 12px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.1s ease;
+}
+
+.piano-key.white:hover .key-label {
+    background: rgba(102, 126, 234, 0.25);
+    color: #667eea;
+    transform: scale(1.05);
+}
+
+.piano-key.black .key-label {
+    color: #adb5bd;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 0.85rem;
+    padding: 4px 10px;
+}
+
+.piano-key.black:hover .key-label {
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+
+/* Add visual feedback for pressed keys */
+.piano-key.pressed .key-label {
+    background: #667eea;
+    color: white;
+    box-shadow: 0 0 15px rgba(102, 126, 234, 0.8);
+}
+
+.instruction {
+    color: white;
+    font-size: 1.2rem;
+    margin-top: 30px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .piano-keyboard-container {
+        padding: 30px 20px;
+    }
+    
+    .octave-group {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    .drum {
+        width: 130px;
+        height: 150px;
+    }
+    
+    .drum-visual {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .key-label {
+        font-size: 1.3rem;
+    }
+    
+    .piano-key.white {
+        width: 50px;
+        height: 250px;
+    }
+    
+    .piano-key.black {
+        width: 35px;
+        height: 160px;
+    }
+    
+    .key-label {
+        font-size: 0.8rem;
+        padding: 3px 8px;
+    }
+    
+    .piano-key.black .key-label {
+        font-size: 0.7rem;
+        padding: 3px 6px;
+    }
+    
+    .mode-btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+    
+    .piano-visual {
+        padding: 30px 20px 60px;
+    }
+}
